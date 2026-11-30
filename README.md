@@ -83,4 +83,4 @@ npm run report
 
 ## Demonstração da Suíte em Execução
 
-> *Espaço reservado para GIF demonstrativo da execução da suíte Playwright (`docs/assets/demo.gif`) após a primeira execução local/CI.*
+![Demonstração da execução da suíte Playwright](docs/assets/demo.gif)
