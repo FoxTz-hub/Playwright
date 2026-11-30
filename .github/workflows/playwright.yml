@@ -21,7 +21,6 @@ jobs:
 
     env:
       CI: true
-      API_BASE_URL: http://localhost:3000
       WEB_BASE_URL: https://front.serverest.dev
 
     steps:
@@ -55,8 +54,22 @@ jobs:
           echo "ServeRest API did not become ready in time."
           exit 1
 
-      - name: Run Playwright Test Suite
-        run: npx playwright test
+      - name: Run API Tests (Docker ServeRest)
+        env:
+          API_BASE_URL: http://localhost:3000
+          PLAYWRIGHT_BLOB_OUTPUT_FILE: blob-report/report-api.zip
+        run: npx playwright test --project=api --reporter=list,blob
+
+      - name: Run E2E & Hybrid Tests (Chromium & Firefox)
+        if: always()
+        env:
+          API_BASE_URL: https://serverest.dev
+          PLAYWRIGHT_BLOB_OUTPUT_FILE: blob-report/report-web.zip
+        run: npx playwright test --project=chromium --project=firefox --reporter=list,blob
+
+      - name: Merge Blob Reports into HTML Report
+        if: always()
+        run: npx playwright merge-reports --reporter=html ./blob-report
 
       - name: Upload Playwright HTML Report
         uses: actions/upload-artifact@v4
