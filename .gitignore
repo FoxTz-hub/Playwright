@@ -1,0 +1,16 @@
+# Dependências
+node_modules/
+
+# Variáveis de ambiente locais
+.env
+
+# Artefatos e relatórios do Playwright
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+
+# Logs e sistema
+*.log
+.DS_Store
+Thumbs.db

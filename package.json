@@ -1,0 +1,32 @@
+{
+  "name": "playwright-qa-fullstack",
+  "version": "1.0.0",
+  "description": "Projeto de automação de testes E2E, API REST e Híbridos com Playwright, TypeScript e ServeRest",
+  "scripts": {
+    "test": "playwright test",
+    "test:api": "playwright test --project=api",
+    "test:e2e": "playwright test tests/e2e --project=chromium --project=firefox",
+    "test:hybrid": "playwright test tests/hybrid --project=chromium --project=firefox",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "playwright",
+    "typescript",
+    "qa",
+    "e2e",
+    "api-testing",
+    "serverest",
+    "page-object-model"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@faker-js/faker": "^9.3.0",
+    "@playwright/test": "^1.49.1",
+    "@types/node": "^22.10.2",
+    "dotenv": "^16.4.7",
+    "typescript": "^5.7.2"
+  }
+}
